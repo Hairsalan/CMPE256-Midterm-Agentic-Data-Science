@@ -6,3 +6,4 @@ matplotlib==3.11.2
 seaborn==0.13.2
 jupyter==1.1.1
 pytest==9.2.0
+certifi==2026.11.20  # CA bundle for verified HTTPS download of the dataset

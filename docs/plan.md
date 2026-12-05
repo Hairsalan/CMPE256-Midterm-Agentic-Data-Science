@@ -105,18 +105,23 @@ split, hash   spec                       5-fold CV       gate 1      gate 2 (pos
    16,281 = 48,842 rows, junk first line in `adult.test`, test labels ending in `.`, `?` sentinels
    in `workclass`, `occupation`, `native-country`.
 2. **Stateless cleaning only** before split: strip whitespace, `?` → NaN, normalize labels, dtypes.
-3. **Exact duplicates** measured and dropped before the split; policy recorded in the manifest.
-4. **Stratified 80/20 split once** (seed 42); holdout stored separately, hashed, read only via a
-   logging guard.
+3. **Duplicates** are measured and documented but not deleted (D8).
+4. **Stratified 80/20 split once** (seed 42) using a stratified *group* split so identical records
+   stay in one partition; holdout stored separately and hashed (later phases read it only via a
+   logging guard).
 5. **EDA on the training split only.**
 6. **Inside the Pipeline:** imputation, scaling, one-hot encoding (rare categories grouped at fit
    time), `log1p` on capital gain/loss. Drop `education` (redundant with `education-num`).
+   Not model features: `fnlwgt` (D2), `sex` and `race` (D3), `source` and `row_id` (D9).
+   Primary model features: `age`, `workclass`, `education-num`, `marital-status`, `occupation`,
+   `relationship`, `capital-gain`, `capital-loss`, `hours-per-week`, `native-country`.
 7. **Model selection:** stratified 5-fold CV on training data for `DummyClassifier`
    (most_frequent, prior), LogisticRegression, HistGradientBoosting, RandomForest; tuning with
    RandomizedSearchCV inside CV; selection by ROC-AUC; threshold from out-of-fold predictions.
 8. **Final evaluation once** after critic gate 1: refit on the full training split; on the holdout
    report ROC-AUC, PR-AUC, F1, precision, recall, balanced accuracy, accuracy, log-loss, Brier,
-   bootstrap 95% CIs, confusion matrix, calibration curve, and slice metrics by sex, race, age band.
+   bootstrap 95% CIs, confusion matrix, calibration curve, and fairness/subgroup metrics by sex,
+   race and age band (sex and race are used for this analysis only, not as features).
 9. **Reproduce** from saved configs without an LLM; metrics must match exactly.
 
 ## 6. Directory structure
@@ -156,10 +161,12 @@ CMPE256_Midterm/
 
 | # | Decision | Status |
 |---|---|---|
-| D1 | Holdout: merge official train + test, then make our own stratified 80/20 split (seed 42). Alternative: official `adult.test` as holdout for literature comparability. | Adopted (recommended default); confirm before Phase 1 |
-| D2 | `fnlwgt` (census sampling weight) excluded as a feature; effect shown by ablation. | Adopted (recommended default); confirm before Phase 1 |
-| D3 | Keep sex and race as features; report metrics per group with a short fairness discussion. | Adopted (recommended default); confirm before Phase 1 |
+| D1 | Holdout: combine the official `adult.data` and `adult.test` files, then create our own stratified 80/20 train/holdout split with `random_state=42`. | **Confirmed** (2026-12-04) |
+| D2 | `fnlwgt` (census sampling weight) is excluded from the primary model's features. It stays in the dataset; an ablation may report its effect. | **Confirmed** (2026-12-04) |
+| D3 | `sex` and `race` stay in the dataset for fairness analysis but are **excluded from the primary model's predictive features**. `age` remains a model feature and is also used for age-band subgroup analysis. | **Confirmed, modified** (2026-12-04) |
 | D4 | Emily2040 and DS-Agent have no license: re-author ideas with citation, never copy. | Adopted |
 | D5 | Supervisor is the main Claude Code thread driven by the `run-pipeline` skill (not a nested subagent). | Adopted |
 | D6 | Phase 0 uses `requirements.txt` + `venv` only (no pyproject, no uv) to keep setup simple. | Adopted |
 | D7 | Random seed 42 everywhere (`adult_income.RANDOM_SEED`). | Adopted |
+| D8 | Duplicates are **not deleted**. Records with identical attribute values (all 14 attributes, target excluded) form a group, and a stratified group split assigns each whole group to one partition, so identical records cannot cross train/holdout. | Adopted in Phase 1 (2026-12-04) |
+| D9 | `source` (`train`/`test`, the official file a row came from) and `row_id` are kept as provenance columns only, never as features. | Adopted in Phase 1 (2026-12-04) |

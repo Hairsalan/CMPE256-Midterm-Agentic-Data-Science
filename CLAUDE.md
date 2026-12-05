@@ -24,8 +24,9 @@ decision there.
 ## Machine learning rules (non-negotiable)
 
 1. **Split first.** The only operations allowed before the train/holdout split are stateless:
-   parsing, whitespace stripping, `?` → NaN, label normalization, dtype casting, and dropping exact
-   duplicate rows. Nothing may be *learned* from the data before the split.
+   parsing, whitespace stripping, `?` → NaN, label normalization and dtype casting. Nothing may be
+   *learned* from the data before the split. Duplicate records are kept, not deleted; identical
+   records are grouped so they always land in the same partition.
 2. **All learned preprocessing goes inside the `Pipeline`.** Imputation, scaling, encoding,
    rare-category grouping, feature selection, and resampling are fit only on training folds.
    Never call `fit` or `fit_transform` on the full dataset or the holdout.
@@ -41,6 +42,9 @@ decision there.
    dataset checksums; persist configs and decisions so a run can be re-executed without an LLM.
 9. **No target leakage:** no feature may be derived from the target. `education` and
    `education-num` encode the same information; keep only one.
+10. **Excluded from model features:** `fnlwgt` (census sampling weight), `sex` and `race`
+    (kept only for fairness analysis), and the provenance columns `source` and `row_id`.
+    `age` is a feature and is also used for age-band subgroup analysis.
 
 ## Conventions
 
