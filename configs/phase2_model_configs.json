@@ -1,0 +1,122 @@
+{
+  "phase": 2,
+  "data": {
+    "split": "data/splits/train.csv",
+    "sha256": "7dbe6a0e0a88016c23e3eab35b085bff664a87f49dcc26e61c355851a46369cf",
+    "rows": 39073
+  },
+  "features": {
+    "numeric": [
+      "age",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week"
+    ],
+    "categorical": [
+      "workclass",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "native-country"
+    ],
+    "excluded": {
+      "income": "target",
+      "fnlwgt": "census sampling weight (D2)",
+      "sex": "kept for fairness analysis only (D3)",
+      "race": "kept for fairness analysis only (D3)",
+      "row_id": "provenance (D9)",
+      "source": "provenance (D9)",
+      "education": "redundant with education-num (one-to-one mapping)"
+    }
+  },
+  "preprocessing": {
+    "numeric": [
+      "SimpleImputer(strategy='median')",
+      "StandardScaler()"
+    ],
+    "categorical": [
+      "SimpleImputer(strategy='constant', fill_value='Missing')",
+      "OneHotEncoder(handle_unknown='infrequent_if_exist', min_frequency=10)"
+    ],
+    "fit_scope": "inside the Pipeline, refit on each cross-validation training fold"
+  },
+  "cross_validation": {
+    "splitter": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "roc_auc",
+    "average_precision"
+  ],
+  "decision_threshold": 0.5,
+  "selection": {
+    "primary": "roc_auc",
+    "secondary": "average_precision"
+  },
+  "models": {
+    "DummyClassifier": {
+      "estimator": "DummyClassifier",
+      "params": {
+        "constant": null,
+        "random_state": 42,
+        "strategy": "most_frequent"
+      }
+    },
+    "LogisticRegression": {
+      "estimator": "LogisticRegression",
+      "params": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "RandomForestClassifier": {
+      "estimator": "RandomForestClassifier",
+      "params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}
