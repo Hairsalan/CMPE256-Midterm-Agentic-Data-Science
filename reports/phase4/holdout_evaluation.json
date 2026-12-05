@@ -1,0 +1,31 @@
+{
+  "skill": "model-evaluation",
+  "script": "evaluate_holdout.py",
+  "access_log": "reports/phase4/holdout_access_log.json",
+  "accesses_logged": 1,
+  "checksum_match": true,
+  "selected_model": "LogisticRegression",
+  "decision_threshold": 0.35,
+  "rows": 9769,
+  "metrics": {
+    "accuracy": 0.8346811342000204,
+    "balanced_accuracy": 0.7959150330747468,
+    "precision": 0.6363636363636364,
+    "recall": 0.7215568862275449,
+    "f1": 0.6762878332331128,
+    "roc_auc": 0.9011224623824615,
+    "average_precision": 0.7543356835286301
+  },
+  "confusion_matrix": {
+    "tn": 6467,
+    "fp": 964,
+    "fn": 651,
+    "tp": 1687
+  },
+  "outputs": [
+    "reports/phase4_holdout_predictions.csv",
+    "reports/phase4_holdout_metrics.json",
+    "reports/phase4_holdout_subgroups.csv",
+    "reports/phase4_holdout_evaluation.md"
+  ]
+}

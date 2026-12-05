@@ -5,7 +5,7 @@ columns, screens for target leakage (a single feature that predicts the target a
 and measures proxies for the excluded sensitive attributes.
 
 Usage (from the project root):  .venv/Scripts/python.exe .claude/skills/feature-engineering/scripts/audit_feature_set.py
-Output: reports/phase3/feature_audit.json
+Output: reports/phase4/feature_audit.json
 """
 
 import sys
@@ -23,7 +23,8 @@ from adult_income.data import POSITIVE_LABEL, TARGET, read_split  # noqa: E402
 from adult_income.features import (  # noqa: E402
     CATEGORICAL_FEATURES, EXCLUDED_COLUMNS, MODEL_FEATURES, NUMERIC_FEATURES, build_preprocessor,
 )
-from adult_income.models import make_cv  # noqa: E402
+from adult_income.models import make_grouped_cv  # noqa: E402
+from adult_income.split import duplicate_group_ids  # noqa: E402
 from adult_income.skill_tools import require_unchanged_training_split, write_result  # noqa: E402
 
 SKILL = "feature-engineering"
@@ -48,7 +49,8 @@ def single_feature_auc(df: pd.DataFrame, y: pd.Series, feature: str) -> float:
     step = dict((n, t) for n, t, _ in full.transformers)[name]
     pipe = Pipeline([("pre", ColumnTransformer([(name, step, [feature])])),
                      ("model", LogisticRegression(max_iter=1000))])
-    return float(cross_val_score(pipe, df[[feature]], y, cv=make_cv(), scoring="roc_auc").mean())
+    return float(cross_val_score(pipe, df[[feature]], y, groups=duplicate_group_ids(df), cv=make_grouped_cv(),
+                                 scoring="roc_auc").mean())
 
 
 def main() -> None:

@@ -1,0 +1,140 @@
+{
+  "skill": "model-preprocessing",
+  "script": "check_preprocessing.py",
+  "input": "data/splits/train.csv",
+  "excluded_columns": [
+    "education",
+    "fnlwgt",
+    "income",
+    "race",
+    "row_id",
+    "sex",
+    "source"
+  ],
+  "pipeline_repr": "Pipeline(steps=[('preprocess',\n                 ColumnTransformer(transformers=[('num',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(strategy='median')),\n                                                                  ('scale',\n                                                                   StandardScaler())]),\n                                                  ['age', 'education-num',\n                                                   'capital-gain',\n                                                   'capital-loss',\n                                                   'hours-per-week']),\n                                                 ('cat',\n                                                  Pipeline(steps=[('impute',\n                                                                   SimpleImputer(fill_value='Missing',\n                                                                                 strategy='constant')),\n                                                                  ('encode',\n                                                                   OneHotEncoder(handle_unknown='infrequent_if_exist',\n                                                                                 min_frequency=10,\n                                                                                 sparse_output=False))]),\n                                                  ['workclass',\n                                                   'marital-status',\n                                                   'occupation', 'relationship',\n                                                   'native-country'])])),\n                ('model', LogisticRegression())])",
+  "structure_checks": {
+    "is_column_transformer": true,
+    "numeric_columns": true,
+    "categorical_columns": true,
+    "remainder_dropped": true,
+    "all_models_use_pipeline_with_preprocess_first": true,
+    "steps": {
+      "num": [
+        "SimpleImputer",
+        "StandardScaler"
+      ],
+      "cat": [
+        "SimpleImputer",
+        "OneHotEncoder"
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 1,
+      "train_rows": 31258,
+      "scaler_mean_equals_fold_train_mean": true,
+      "scaler_mean_differs_from_full_train_mean": true,
+      "infrequent_categories_learned": {
+        "workclass": [
+          "Never-worked"
+        ],
+        "native-country": [
+          "Honduras"
+        ]
+      },
+      "infrequent_matches_fold_counts": true,
+      "validation_output_has_no_nan": true,
+      "output_columns": 83,
+      "missing_category_encoded": true,
+      "excluded_columns_have_no_effect": true
+    },
+    {
+      "fold": 2,
+      "train_rows": 31258,
+      "scaler_mean_equals_fold_train_mean": true,
+      "scaler_mean_differs_from_full_train_mean": true,
+      "infrequent_categories_learned": {
+        "workclass": [
+          "Never-worked"
+        ],
+        "native-country": [
+          "Holand-Netherlands",
+          "Honduras"
+        ]
+      },
+      "infrequent_matches_fold_counts": true,
+      "validation_output_has_no_nan": true,
+      "output_columns": 83,
+      "missing_category_encoded": true,
+      "excluded_columns_have_no_effect": true
+    },
+    {
+      "fold": 3,
+      "train_rows": 31258,
+      "scaler_mean_equals_fold_train_mean": true,
+      "scaler_mean_differs_from_full_train_mean": true,
+      "infrequent_categories_learned": {
+        "workclass": [
+          "Never-worked"
+        ],
+        "native-country": [
+          "Holand-Netherlands",
+          "Honduras"
+        ]
+      },
+      "infrequent_matches_fold_counts": true,
+      "validation_output_has_no_nan": true,
+      "output_columns": 83,
+      "missing_category_encoded": true,
+      "excluded_columns_have_no_effect": true
+    },
+    {
+      "fold": 4,
+      "train_rows": 31258,
+      "scaler_mean_equals_fold_train_mean": true,
+      "scaler_mean_differs_from_full_train_mean": true,
+      "infrequent_categories_learned": {
+        "workclass": [
+          "Never-worked"
+        ],
+        "occupation": [
+          "Armed-Forces"
+        ],
+        "native-country": [
+          "Holand-Netherlands",
+          "Honduras"
+        ]
+      },
+      "infrequent_matches_fold_counts": true,
+      "validation_output_has_no_nan": true,
+      "output_columns": 83,
+      "missing_category_encoded": true,
+      "excluded_columns_have_no_effect": true
+    },
+    {
+      "fold": 5,
+      "train_rows": 31260,
+      "scaler_mean_equals_fold_train_mean": true,
+      "scaler_mean_differs_from_full_train_mean": true,
+      "infrequent_categories_learned": {
+        "workclass": [
+          "Never-worked"
+        ],
+        "occupation": [
+          "Armed-Forces"
+        ],
+        "native-country": [
+          "Holand-Netherlands",
+          "Laos"
+        ]
+      },
+      "infrequent_matches_fold_counts": true,
+      "validation_output_has_no_nan": true,
+      "output_columns": 83,
+      "missing_category_encoded": true,
+      "excluded_columns_have_no_effect": true
+    }
+  ],
+  "all_checks_passed": true
+}

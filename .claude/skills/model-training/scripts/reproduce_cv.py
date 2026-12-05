@@ -4,7 +4,7 @@ Reuses adult_income.train (Phase 2): DummyClassifier, LogisticRegression and Ran
 same preprocessing Pipeline, StratifiedKFold(5, shuffle=True, random_state=42), training split only.
 
 Usage (from the project root):  .venv/Scripts/python.exe .claude/skills/model-training/scripts/reproduce_cv.py
-Output: reports/phase3/training_run.json (+ regenerated reports/phase2_model_comparison.*,
+Output: reports/phase4/training_run.json (+ regenerated reports/phase2_model_comparison.*,
         reports/phase2_cv_folds.csv, configs/phase2_model_configs.json)
 """
 

@@ -1,0 +1,107 @@
+{
+  "skill": "model-evaluation",
+  "script": "evaluate_cv_results.py",
+  "inputs": [
+    "reports/phase4_cv_folds.csv",
+    "reports/phase4_model_comparison.csv"
+  ],
+  "holdout_used": false,
+  "consistency_checks": {
+    "all_seven_metrics_present": true,
+    "five_folds_per_model": true,
+    "summary_matches_folds": true,
+    "baseline_included": true,
+    "oof_rows_equal_training_rows": true,
+    "oof_folds_are_1_to_5": true,
+    "threshold_rederived_from_saved_oof": true,
+    "config_names_selected_model": true,
+    "report_names_selected_model": true
+  },
+  "all_checks_passed": true,
+  "beats_baseline": {
+    "LogisticRegression": {
+      "roc_auc": true,
+      "average_precision": true,
+      "balanced_accuracy": true,
+      "f1": true
+    },
+    "RandomForestClassifier": {
+      "roc_auc": true,
+      "average_precision": true,
+      "balanced_accuracy": true,
+      "f1": true
+    }
+  },
+  "leader_per_metric": {
+    "accuracy": "LogisticRegression",
+    "balanced_accuracy": "RandomForestClassifier",
+    "precision": "LogisticRegression",
+    "recall": "RandomForestClassifier",
+    "f1": "RandomForestClassifier",
+    "roc_auc": "LogisticRegression",
+    "average_precision": "LogisticRegression"
+  },
+  "overfitting_gap_train_minus_val_roc_auc": {
+    "LogisticRegression": 0.0014,
+    "RandomForestClassifier": 0.101
+  },
+  "overfitting_warnings": [
+    "RandomForestClassifier"
+  ],
+  "selection": {
+    "selected_model": "LogisticRegression",
+    "runner_up": "RandomForestClassifier",
+    "roc_auc_difference": 0.010461000000000054,
+    "roc_auc_difference_in_fold_std": 2.1627041554682767,
+    "average_precision_agrees": true,
+    "beats_baseline_on_roc_auc_and_average_precision": true
+  },
+  "threshold": 0.35,
+  "oof_f1": 0.6910581296546209,
+  "oof_f1_at_0_5": 0.6606174876266793,
+  "n_tied": 1,
+  "oof_metrics_at_threshold": {
+    "accuracy": 0.8418089217618304,
+    "balanced_accuracy": 0.8067224544894571,
+    "precision": 0.6486207543629199,
+    "recall": 0.7394373729810675,
+    "f1": 0.6910581296546209,
+    "roc_auc": 0.9062147454517167,
+    "average_precision": 0.7664199654822192,
+    "confusion_matrix": {
+      "tn": 25979,
+      "fp": 3745,
+      "fn": 2436,
+      "tp": 6913
+    }
+  },
+  "oof_metrics_at_0_5": {
+    "accuracy": 0.8525836255214598,
+    "balanced_accuracy": 0.7658893506356819,
+    "precision": 0.7354060081332808,
+    "recall": 0.599636324740614,
+    "f1": 0.6606174876266793,
+    "roc_auc": 0.9062147454517167,
+    "average_precision": 0.7664199654822192,
+    "confusion_matrix": {
+      "tn": 27707,
+      "fp": 2017,
+      "fn": 3743,
+      "tp": 5606
+    }
+  },
+  "per_fold_f1_at_threshold": [
+    0.697202,
+    0.693949,
+    0.692634,
+    0.674577,
+    0.696691
+  ],
+  "per_fold_f1_at_0_5": [
+    0.661436,
+    0.663127,
+    0.660688,
+    0.642984,
+    0.674664
+  ]
+}

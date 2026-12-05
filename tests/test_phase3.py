@@ -88,6 +88,8 @@ def test_skill_scripts_only_read_the_training_split(script):
     tree = ast.parse(script.read_text(encoding="utf-8"))
     for node in ast.walk(tree):
         if isinstance(node, ast.Call) and getattr(node.func, "id", getattr(node.func, "attr", "")) == "read_split":
+            if script.name == "audit_leakage.py" and node.args[0].value == "holdout":
+                continue  # the auditor's guard test: read_split("holdout") must raise PermissionError
             assert isinstance(node.args[0], ast.Constant) and node.args[0].value == "train"
 
 

@@ -1,0 +1,88 @@
+{
+  "skill": "model-training",
+  "script": "run_grouped_cv.py",
+  "checks": {
+    "no_group_crosses_folds": true,
+    "every_group_in_exactly_one_validation_fold": true,
+    "group_ids_not_in_model_features": true,
+    "fold_positive_rates_within_1pp": true
+  },
+  "all_checks_passed": true,
+  "cv": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)",
+  "groups": "duplicate_group_ids(): identical values on all 14 original attributes (target `income` and provenance `row_id`/`source` excluded); never a model feature",
+  "rows": 39073,
+  "n_groups": 39028,
+  "duplicate_groups": 43,
+  "rows_in_duplicate_groups": 88,
+  "conflicting_label_groups": 4,
+  "groups_crossing_folds_total": 0,
+  "every_group_in_exactly_one_validation_fold": true,
+  "model_input_columns_are_exactly_model_features": true,
+  "fold_distribution": [
+    {
+      "fold": 1,
+      "train_rows": 31258,
+      "validation_rows": 7815,
+      "validation_positives": 1870,
+      "validation_negatives": 5945,
+      "validation_positive_rate": 0.23928342930262317,
+      "train_positive_rate": 0.23926674771258558,
+      "validation_rows_in_duplicate_groups": 19,
+      "groups_crossing_train_validation": 0
+    },
+    {
+      "fold": 2,
+      "train_rows": 31258,
+      "validation_rows": 7815,
+      "validation_positives": 1870,
+      "validation_negatives": 5945,
+      "validation_positive_rate": 0.23928342930262317,
+      "train_positive_rate": 0.23926674771258558,
+      "validation_rows_in_duplicate_groups": 17,
+      "groups_crossing_train_validation": 0
+    },
+    {
+      "fold": 3,
+      "train_rows": 31258,
+      "validation_rows": 7815,
+      "validation_positives": 1870,
+      "validation_negatives": 5945,
+      "validation_positive_rate": 0.23928342930262317,
+      "train_positive_rate": 0.23926674771258558,
+      "validation_rows_in_duplicate_groups": 18,
+      "groups_crossing_train_validation": 0
+    },
+    {
+      "fold": 4,
+      "train_rows": 31258,
+      "validation_rows": 7815,
+      "validation_positives": 1870,
+      "validation_negatives": 5945,
+      "validation_positive_rate": 0.23928342930262317,
+      "train_positive_rate": 0.23926674771258558,
+      "validation_rows_in_duplicate_groups": 18,
+      "groups_crossing_train_validation": 0
+    },
+    {
+      "fold": 5,
+      "train_rows": 31260,
+      "validation_rows": 7813,
+      "validation_positives": 1869,
+      "validation_negatives": 5944,
+      "validation_positive_rate": 0.23921669013183156,
+      "train_positive_rate": 0.23928342930262317,
+      "validation_rows_in_duplicate_groups": 16,
+      "groups_crossing_train_validation": 0
+    }
+  ],
+  "outputs": [
+    "reports/phase4_model_comparison.csv",
+    "reports/phase4_cv_folds.csv",
+    "reports/phase4_cv_fold_distribution.csv"
+  ],
+  "outputs_identical_to_previous_run": {
+    "phase4_model_comparison.csv": true,
+    "phase4_cv_folds.csv": true,
+    "phase4_cv_fold_distribution.csv": true
+  }
+}

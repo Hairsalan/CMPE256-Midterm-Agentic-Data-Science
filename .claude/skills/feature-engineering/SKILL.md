@@ -19,7 +19,7 @@ removed, and proxies for excluded sensitive attributes are measured and reported
 
 ## Required inputs
 
-- EDA findings (`reports/phase3/eda_findings.json` or the data analyst's handoff)
+- EDA findings (`reports/phase4/eda_findings.json` or the data analyst's handoff)
 - Feature definitions: `src/adult_income/features.py`
   (`NUMERIC_FEATURES`, `CATEGORICAL_FEATURES`, `EXCLUDED_COLUMNS`)
 - `data/splits/train.csv`
@@ -28,7 +28,7 @@ removed, and proxies for excluded sensitive attributes are measured and reported
 
 1. Run from the project root:
    `.venv/Scripts/python.exe .claude/skills/feature-engineering/scripts/audit_feature_set.py`
-2. In `reports/phase3/feature_audit.json` check `structure_checks`: all features present,
+2. In `reports/phase4/feature_audit.json` check `structure_checks`: all features present,
    features and exclusions disjoint, every column accounted for, `education` redundant.
 3. Check `leakage_screen.suspicious_features`. Any feature whose single-feature CV ROC-AUC
    is ≥ 0.95 must be investigated as possible target leakage before it is used.
@@ -40,7 +40,7 @@ removed, and proxies for excluded sensitive attributes are measured and reported
 
 ## Expected outputs
 
-- `reports/phase3/feature_audit.json` (stamped `"skill": "feature-engineering"`)
+- `reports/phase4/feature_audit.json` (stamped `"skill": "feature-engineering"`)
 - A feature-decision summary: features, exclusions with reasons, leakage screen result,
   proxy findings, recommendations.
 
@@ -64,4 +64,4 @@ removed, and proxies for excluded sensitive attributes are measured and reported
 
 ## Reuses
 
-`adult_income.features` (feature lists, `build_preprocessor`), `adult_income.models.make_cv`.
+`adult_income.features` (feature lists, `build_preprocessor`), `adult_income.models.make_grouped_cv` (grouped single-feature CV).

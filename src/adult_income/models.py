@@ -11,7 +11,7 @@ from sklearn.metrics import (
     accuracy_score, average_precision_score, f1_score, make_scorer, precision_score,
     recall_score, roc_auc_score,
 )
-from sklearn.model_selection import StratifiedKFold, cross_validate
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold, cross_validate
 
 from adult_income import RANDOM_SEED
 from adult_income.features import build_pipeline
@@ -31,6 +31,10 @@ SCORING = {
     "average_precision": "average_precision",
 }
 
+# Phase 4 (final workflow): the full CLAUDE.md rule 7 metric set, scored under grouped CV.
+FINAL_METRICS = ["accuracy", "balanced_accuracy", "precision", "recall", "f1", "roc_auc", "average_precision"]
+FINAL_SCORING = {**SCORING, "balanced_accuracy": "balanced_accuracy"}
+
 
 def candidate_models() -> dict:
     """The three Phase 2 models, each wrapped in the same preprocessing pipeline."""
@@ -44,22 +48,33 @@ def candidate_models() -> dict:
 
 
 def make_cv() -> StratifiedKFold:
+    """Phase 2/3 splitter (ungrouped). Superseded by make_grouped_cv() for the final workflow (D15)."""
     return StratifiedKFold(n_splits=N_SPLITS, shuffle=True, random_state=RANDOM_SEED)
 
 
-def cross_validate_model(pipeline, X: pd.DataFrame, y: pd.Series, cv=None, n_jobs: int = 1) -> pd.DataFrame:
+def make_grouped_cv() -> StratifiedGroupKFold:
+    """Final splitter: identical records (duplicate groups) always fall in the same fold."""
+    return StratifiedGroupKFold(n_splits=N_SPLITS, shuffle=True, random_state=RANDOM_SEED)
+
+
+def cross_validate_model(pipeline, X: pd.DataFrame, y: pd.Series, cv=None, n_jobs: int = 1,
+                         groups=None, scoring: dict | None = None) -> pd.DataFrame:
     """Run cross-validation; preprocessing is refit inside every training fold.
 
-    Returns one row per fold with test and train scores for every metric.
+    Returns one row per fold with test and train scores for every metric. A grouped splitter
+    without groups is an error: it never falls back to ungrouped folds.
     """
     cv = cv or make_cv()
+    if isinstance(cv, StratifiedGroupKFold) and groups is None:
+        raise ValueError("StratifiedGroupKFold requires groups (duplicate group ids)")
+    scoring = scoring or SCORING
     results = cross_validate(
-        pipeline, X, y, cv=cv, scoring=SCORING, return_train_score=True,
+        pipeline, X, y, groups=groups, cv=cv, scoring=scoring, return_train_score=True,
         n_jobs=n_jobs, error_score="raise",
     )
     folds = pd.DataFrame({
-        **{f"test_{m}": results[f"test_{m}"] for m in METRICS},
-        **{f"train_{m}": results[f"train_{m}"] for m in METRICS},
+        **{f"test_{m}": results[f"test_{m}"] for m in scoring},
+        **{f"train_{m}": results[f"train_{m}"] for m in scoring},
         "fit_time": results["fit_time"],
     })
     folds.insert(0, "fold", np.arange(1, len(folds) + 1))

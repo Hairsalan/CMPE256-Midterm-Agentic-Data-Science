@@ -1,0 +1,6 @@
+fold,train_rows,validation_rows,validation_positives,validation_negatives,validation_positive_rate,train_positive_rate,validation_rows_in_duplicate_groups,groups_crossing_train_validation
+1,31258,7815,1870,5945,0.239283,0.239267,19,0
+2,31258,7815,1870,5945,0.239283,0.239267,17,0
+3,31258,7815,1870,5945,0.239283,0.239267,18,0
+4,31258,7815,1870,5945,0.239283,0.239267,18,0
+5,31260,7813,1869,5944,0.239217,0.239283,16,0

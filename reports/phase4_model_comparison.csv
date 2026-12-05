@@ -1,0 +1,4 @@
+model,accuracy_mean,accuracy_std,balanced_accuracy_mean,balanced_accuracy_std,precision_mean,precision_std,recall_mean,recall_std,f1_mean,f1_std,roc_auc_mean,roc_auc_std,average_precision_mean,average_precision_std,train_roc_auc_mean
+DummyClassifier,0.760730,0.000030,0.500000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.500000,0.000000,0.239270,0.000030,0.500000
+LogisticRegression,0.852584,0.004547,0.765890,0.007329,0.735503,0.012645,0.599638,0.014255,0.660580,0.011349,0.906266,0.004414,0.766671,0.010240,0.907655
+RandomForestClassifier,0.850562,0.004723,0.774422,0.007884,0.712937,0.009616,0.628410,0.014190,0.667989,0.011906,0.895805,0.004837,0.753054,0.013221,0.996794

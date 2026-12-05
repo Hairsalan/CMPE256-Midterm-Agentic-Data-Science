@@ -1,11 +1,11 @@
 """Skill model-preprocessing: verify the ColumnTransformer pipeline on real cross-validation folds.
 
-For each StratifiedKFold training fold it fits the project preprocessor and checks that
+For each grouped (StratifiedGroupKFold, duplicate groups) training fold it fits the project preprocessor and checks that
 imputation, scaling and rare-category grouping were learned from that fold only, that the
 output has no missing values, and that excluded columns cannot affect the output.
 
 Usage (from the project root):  .venv/Scripts/python.exe .claude/skills/model-preprocessing/scripts/check_preprocessing.py
-Output: reports/phase3/preprocessing_check.json
+Output: reports/phase4/preprocessing_check.json
 """
 
 import sys
@@ -23,7 +23,8 @@ from adult_income.features import (  # noqa: E402
     CATEGORICAL_FEATURES, EXCLUDED_COLUMNS, MISSING_CATEGORY, NUMERIC_FEATURES, RARE_CATEGORY_MIN_FREQUENCY,
     build_pipeline, build_preprocessor, split_features_target,
 )
-from adult_income.models import candidate_models, make_cv  # noqa: E402
+from adult_income.models import candidate_models, make_grouped_cv  # noqa: E402
+from adult_income.split import duplicate_group_ids  # noqa: E402
 from adult_income.skill_tools import require_unchanged_training_split, write_result  # noqa: E402
 
 SKILL = "model-preprocessing"
@@ -52,7 +53,8 @@ def main() -> None:
 
     folds = []
     full_features = df.drop(columns=["income"])
-    for k, (tr, va) in enumerate(make_cv().split(X, y), 1):
+    groups = duplicate_group_ids(df)  # identical records stay in one fold; not a feature
+    for k, (tr, va) in enumerate(make_grouped_cv().split(X, y, groups), 1):
         fitted = build_preprocessor().fit(X.iloc[tr], y.iloc[tr])
         num = fitted.named_transformers_["num"]
         enc = fitted.named_transformers_["cat"].named_steps["encode"]

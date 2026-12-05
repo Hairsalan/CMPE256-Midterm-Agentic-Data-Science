@@ -1,7 +1,7 @@
 """Skill data-profiling-cleaning: profile the training split and verify the Phase 1 stateless cleaning.
 
 Usage (from the project root):  .venv/Scripts/python.exe .claude/skills/data-profiling-cleaning/scripts/profile_training_split.py
-Output: reports/phase3/data_profile.json
+Output: reports/phase4/data_profile.json
 """
 
 import sys

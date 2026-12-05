@@ -1,0 +1,40 @@
+[
+  {
+    "access_number": 1,
+    "accessed_at_utc": "2026-12-05T05:46:18+00:00",
+    "holdout_file": "data/splits/holdout.csv",
+    "recorded_sha256": "5ba9aa2e9a90d4f8d7c647b2d699068e83f65028cb83822bc7b4ba1a3cfadeb9",
+    "observed_sha256": "5ba9aa2e9a90d4f8d7c647b2d699068e83f65028cb83822bc7b4ba1a3cfadeb9",
+    "checksum_match": true,
+    "authorized_by": {
+      "file": "reports/phase4/04_critic_pre_holdout.md",
+      "sha256": "af35a50da2e5bcf2d9006ec425e4f55360fb6ef5c9a06ed3a298c04a4592b309",
+      "verdict": "GO"
+    },
+    "config_file": "configs/phase4_final_model.json",
+    "config_sha256": "35dc046120d7a8d089b68ffd914c3674a0aae284a38256921eda013af5e329a0",
+    "selected_model": "LogisticRegression",
+    "decision_threshold": 0.35,
+    "train_rows": 39073,
+    "model_fingerprint_sha256": "ed726b4ae1661c8b44aebfabfdec1d2b21342e2921a02d0f3026c5bc4f2bf7bb",
+    "source_sha256": {
+      "src/adult_income/__init__.py": "e6b6cd1be38f1a5dca8fbba2cfadca0105742558d854e3a3c53bb3d3ed100097",
+      "src/adult_income/data.py": "f92d831efe7db4175834ca05770baf68c3103c370eb35c13c9d0fb311e7ca59f",
+      "src/adult_income/eda.py": "3295d48785a50571ea4a21e140ac23633c3bcd4d9f8643f46a539ed11ff2375a",
+      "src/adult_income/evaluation.py": "cac031674bb188dbd10f5b585a240a5ef774e51b42aafef64c2b2077102ea94b",
+      "src/adult_income/features.py": "4f1f93667f43f756f0980cc7d26bf895eb72914c97c183d3df4ac037d7c39693",
+      "src/adult_income/final.py": "36ef14895809ba2fc65f294e3b80c5b1fbb8ab6dc4ba597785448ad2acad56b9",
+      "src/adult_income/holdout.py": "81928fc05577034fbb64765949e183c239808a8cdf0277d12922cc35c1f69261",
+      "src/adult_income/models.py": "8792f527e1b46559d259457f7af919f7da615a7df18bf3bddca76f141f54b737",
+      "src/adult_income/prepare_data.py": "4a801a6ea26efd4d4f2c016f22ff3feea4fb8f9c4579bd48292d3ca978e15d2b",
+      "src/adult_income/skill_tools.py": "03814dd1804db87e6f52641aaeaef76b637d995e429b851a12ac188e414ae6aa",
+      "src/adult_income/split.py": "90e9962b77143eba64b70f4645bfc04a0f9ef5118988e8c0f3da4d2df2be8b03",
+      "src/adult_income/train.py": "27dc40472ec8962620c8f4e25f46b78b33bac1af8ccf88c2eda9da685aa34c70"
+    },
+    "status": "predictions saved",
+    "rows": 9769,
+    "positives": 2338,
+    "predictions_file": "reports/phase4_holdout_predictions.csv",
+    "predictions_sha256": "22ebdac031f8138dea71c4af8782fcfc70ee76ae550efdbc314c3d8be7e947f7"
+  }
+]

@@ -1,0 +1,110 @@
+{
+  "phase": 4,
+  "data": {
+    "split": "data/splits/train.csv",
+    "sha256": "7dbe6a0e0a88016c23e3eab35b085bff664a87f49dcc26e61c355851a46369cf",
+    "rows": 39073
+  },
+  "features": {
+    "numeric": [
+      "age",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week"
+    ],
+    "categorical": [
+      "workclass",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "native-country"
+    ],
+    "excluded": {
+      "income": "target",
+      "fnlwgt": "census sampling weight (D2)",
+      "sex": "kept for fairness analysis only (D3)",
+      "race": "kept for fairness analysis only (D3)",
+      "row_id": "provenance (D9)",
+      "source": "provenance (D9)",
+      "education": "redundant with education-num (one-to-one mapping)"
+    }
+  },
+  "preprocessing": {
+    "numeric": [
+      "SimpleImputer(strategy='median')",
+      "StandardScaler()"
+    ],
+    "categorical": [
+      "SimpleImputer(strategy='constant', fill_value='Missing')",
+      "OneHotEncoder(handle_unknown='infrequent_if_exist', min_frequency=10, sparse_output=False)"
+    ],
+    "fit_scope": "inside the Pipeline, refit on each cross-validation training fold"
+  },
+  "cross_validation": {
+    "splitter": "StratifiedGroupKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "groups": "duplicate_group_ids(): identical values on all 14 original attributes (target `income` and provenance `row_id`/`source` excluded); never a model feature"
+  },
+  "metrics": [
+    "accuracy",
+    "balanced_accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "roc_auc",
+    "average_precision"
+  ],
+  "decision_threshold": 0.35,
+  "selection": {
+    "rule": "highest mean grouped-CV ROC-AUC among trained models, checked with average precision; must beat DummyClassifier",
+    "selected_model": "LogisticRegression",
+    "runner_up": "RandomForestClassifier",
+    "roc_auc_difference": 0.010461000000000054,
+    "roc_auc_difference_in_fold_std": 2.1627041554682767,
+    "average_precision_agrees": true,
+    "beats_baseline_on_roc_auc_and_average_precision": true
+  },
+  "environment": {
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "positive_label": ">50K",
+  "selected_model": "LogisticRegression",
+  "estimator": "LogisticRegression",
+  "params": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 1000,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "threshold_selection": {
+    "rule": "maximize F1 on pooled grouped out-of-fold training predictions over thresholds 0.01, 0.02, ..., 0.99; ties go to the threshold closest to 0.5",
+    "grid": [
+      0.01,
+      0.99,
+      0.01
+    ],
+    "oof_f1": 0.6910581296546209,
+    "oof_f1_at_0_5": 0.6606174876266793,
+    "source": "reports/phase4_oof_predictions.csv"
+  },
+  "evidence_sha256": {
+    "reports/phase4_model_comparison.csv": "29204d72a6edeeede5867793a49b5c526e52434a4ef3a574c5931226b2bc780a",
+    "reports/phase4_oof_predictions.csv": "40dc7a0c37cec60de8bfb344faf3d9cf63fd7c53bdd3245db1ca2045caa1a3a4"
+  }
+}

@@ -1,6 +1,7 @@
 """Small helpers shared by the project skill scripts in .claude/skills/*/scripts/.
 
-Every skill script writes one JSON result to reports/phase3/ stamped with the skill and
+Every skill script writes one JSON result to reports/phase4/ (Phase 3 results are kept in
+reports/phase3/) stamped with the skill and
 script that produced it, so skill usage can be verified from real outputs.
 """
 
@@ -11,7 +12,7 @@ from pathlib import Path
 
 from adult_income.data import CHECKSUM_FILE, PROJECT_ROOT, RAW_DIR, SPLIT_DIR, sha256
 
-PHASE3_DIR = PROJECT_ROOT / "reports" / "phase3"
+OUTPUT_DIR = PROJECT_ROOT / "reports" / "phase4"
 
 
 def recorded_checksums() -> dict:
@@ -40,8 +41,8 @@ def require_unchanged_training_split() -> None:
 
 def write_result(skill: str, script: str, filename: str, payload: dict) -> Path:
     """Write a deterministic JSON result (no timestamps) stamped with its skill and script."""
-    PHASE3_DIR.mkdir(parents=True, exist_ok=True)
-    path = PHASE3_DIR / filename
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    path = OUTPUT_DIR / filename
     record = {"skill": skill, "script": script, **payload}
     path.write_text(json.dumps(record, indent=2, default=str) + "\n", encoding="utf-8", newline="\n")
     print(f"[{skill}] wrote {path.relative_to(PROJECT_ROOT).as_posix()}")

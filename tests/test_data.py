@@ -147,8 +147,11 @@ def checksums():
 
 
 @pytest.fixture(scope="module")
-def splits():
-    return read_split("train"), read_split("holdout")
+def splits(combined):
+    # Rebuilt in memory from data/raw with the Phase 1 split code; the saved holdout file is never parsed
+    # (it is read once, by adult_income.holdout). test_split_is_reproducible_from_raw_data proves both
+    # rebuilt partitions are byte-identical to the saved files.
+    return stratified_group_split(combined, 0.2, RANDOM_SEED)
 
 
 @needs_data
@@ -205,11 +208,11 @@ def test_no_identical_record_crosses_partitions(combined, splits):
 
 
 @needs_data
-def test_saved_splits_round_trip_exactly(combined, splits):
-    # Saved files must hold exactly the cleaned rows, including missing values.
-    train, holdout = splits
-    restored = pd.concat([train, holdout]).sort_values("row_id").reset_index(drop=True)
-    pd.testing.assert_frame_equal(restored, combined, check_dtype=False)
+def test_saved_training_split_round_trips_exactly(splits):
+    # The saved training file must hold exactly the cleaned rows, including missing values.
+    train, _ = splits
+    expected = train.sort_values("row_id").reset_index(drop=True)
+    pd.testing.assert_frame_equal(read_split("train"), expected, check_dtype=False)
 
 
 @needs_data

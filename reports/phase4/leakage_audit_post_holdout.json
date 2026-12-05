@@ -1,0 +1,303 @@
+{
+  "skill": "leakage-auditing-reporting",
+  "script": "audit_leakage.py",
+  "stage": "post-holdout",
+  "verdict": "go",
+  "failed_checks": [],
+  "checks": {
+    "data_checksums_unchanged": true,
+    "code_reads_only_training_split": true,
+    "holdout_file_named_only_by_split_creation_and_controlled_evaluation": true,
+    "no_unapproved_direct_fit_calls_in_src": true,
+    "read_split_refuses_the_holdout": true,
+    "all_models_are_pipeline_with_columntransformer_first": true,
+    "model_input_is_exactly_the_10_features": true,
+    "no_excluded_column_or_group_id_in_model_input": true,
+    "project_groups_equal_independent_groups": true,
+    "no_duplicate_group_crosses_cv_folds": true,
+    "final_workflow_uses_stratified_group_kfold_5_seed_42": true,
+    "grouped_cv_without_groups_is_refused": true,
+    "preprocessing_fit_only_on_training_folds": true,
+    "shuffled_target_falls_to_chance": true,
+    "all_seven_metrics_reported_with_mean_and_std": true,
+    "reported_grouped_cv_metrics_reproduce_independently": true,
+    "baseline_included_and_beaten": true,
+    "selected_model_follows_rule_on_training_cv": true,
+    "oof_predictions_cover_training_rows_only": true,
+    "oof_predictions_reproduce_independently": true,
+    "threshold_rederived_from_training_oof_only": true,
+    "metric_function_matches_sklearn": true,
+    "exactly_one_logged_holdout_access": true,
+    "holdout_checksum_recorded_equals_observed_equals_current": true,
+    "access_authorized_by_critic_go": true,
+    "final_config_unchanged_since_access": true,
+    "model_and_threshold_unchanged_since_access": true,
+    "source_code_unchanged_since_access": true,
+    "refit_model_matches_logged_fingerprint": true,
+    "predictions_unchanged_since_access": true,
+    "predictions_cover_holdout_rows_once": true,
+    "saved_labels_use_the_frozen_threshold": true,
+    "reported_holdout_metrics_recompute_from_saved_predictions": true,
+    "bootstrap_cis_recompute_from_saved_predictions": true,
+    "subgroup_results_recompute_from_saved_predictions": true,
+    "subgroups_cover_sex_race_age_band": true,
+    "second_holdout_access_is_refused": true
+  },
+  "details": {
+    "stage": "post-holdout",
+    "checksums": {
+      "data/raw/adult.zip": true,
+      "data/raw/adult.data": true,
+      "data/raw/adult.test": true,
+      "data/raw/adult.names": true,
+      "data/splits/train.csv": true,
+      "data/splits/holdout.csv": true
+    },
+    "static_scan": {
+      "files_scanned": 25,
+      "read_split_calls": [
+        {
+          "file": ".claude/skills/data-profiling-cleaning/scripts/profile_training_split.py",
+          "line": 25,
+          "split": "train"
+        },
+        {
+          "file": ".claude/skills/exploratory-data-analysis/scripts/run_training_eda.py",
+          "line": 32,
+          "split": "train"
+        },
+        {
+          "file": ".claude/skills/feature-engineering/scripts/audit_feature_set.py",
+          "line": 58,
+          "split": "train"
+        },
+        {
+          "file": ".claude/skills/leakage-auditing-reporting/scripts/audit_leakage.py",
+          "line": 137,
+          "split": "train"
+        },
+        {
+          "file": ".claude/skills/leakage-auditing-reporting/scripts/audit_leakage.py",
+          "line": 249,
+          "split": "train"
+        },
+        {
+          "file": ".claude/skills/leakage-auditing-reporting/scripts/audit_leakage.py",
+          "line": 304,
+          "split": "holdout"
+        },
+        {
+          "file": ".claude/skills/leakage-auditing-reporting/scripts/audit_leakage.py",
+          "line": 257,
+          "split": "train"
+        },
+        {
+          "file": ".claude/skills/model-preprocessing/scripts/check_preprocessing.py",
+          "line": 35,
+          "split": "train"
+        },
+        {
+          "file": "src/adult_income/eda.py",
+          "line": 191,
+          "split": "train"
+        },
+        {
+          "file": "src/adult_income/train.py",
+          "line": 43,
+          "split": "train"
+        }
+      ],
+      "non_train_reads": [],
+      "holdout_file_named_outside_allowed_files": [],
+      "holdout_references_in_tests_for_disclosure": [
+        {
+          "file": "tests/test_data.py",
+          "line": 222
+        },
+        {
+          "file": "tests/test_data.py",
+          "line": 224
+        },
+        {
+          "file": "tests/test_data.py",
+          "line": 224
+        },
+        {
+          "file": "tests/test_phase2.py",
+          "line": 262
+        },
+        {
+          "file": "tests/test_phase3.py",
+          "line": 133
+        },
+        {
+          "file": "tests/test_phase3.py",
+          "line": 145
+        },
+        {
+          "file": "tests/test_phase3.py",
+          "line": 145
+        },
+        {
+          "file": "tests/test_phase4.py",
+          "line": 287
+        },
+        {
+          "file": "tests/test_phase4.py",
+          "line": 210
+        },
+        {
+          "file": "tests/test_phase4.py",
+          "line": 216
+        },
+        {
+          "file": "tests/test_phase4.py",
+          "line": 220
+        },
+        {
+          "file": "tests/test_phase4.py",
+          "line": 289
+        },
+        {
+          "file": "tests/test_phase4.py",
+          "line": 193
+        }
+      ],
+      "direct_fit_calls_for_review": [
+        {
+          "file": ".claude/skills/leakage-auditing-reporting/scripts/audit_leakage.py",
+          "line": 145,
+          "call": "fit"
+        },
+        {
+          "file": ".claude/skills/model-preprocessing/scripts/check_preprocessing.py",
+          "line": 58,
+          "call": "fit"
+        },
+        {
+          "file": ".claude/skills/model-preprocessing/scripts/check_preprocessing.py",
+          "line": 68,
+          "call": "fit"
+        },
+        {
+          "file": "src/adult_income/holdout.py",
+          "line": 96,
+          "call": "fit"
+        }
+      ],
+      "direct_fit_calls_in_src_not_allowed": []
+    },
+    "groups_crossing_per_fold": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fold_validation_positive_rates": [
+      0.2393,
+      0.2393,
+      0.2393,
+      0.2393,
+      0.2392
+    ],
+    "fold_fit_rows": [
+      31258,
+      31258,
+      31258,
+      31258,
+      31260
+    ],
+    "shuffled_target_roc_auc_mean": 0.504,
+    "independently_recomputed_grouped_cv_means": {
+      "DummyClassifier": {
+        "accuracy": 0.76073,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "average_precision": 0.23927
+      },
+      "LogisticRegression": {
+        "accuracy": 0.852584,
+        "balanced_accuracy": 0.76589,
+        "precision": 0.735503,
+        "recall": 0.599638,
+        "f1": 0.66058,
+        "roc_auc": 0.906266,
+        "average_precision": 0.766671
+      },
+      "RandomForestClassifier": {
+        "accuracy": 0.850562,
+        "balanced_accuracy": 0.774422,
+        "precision": 0.712937,
+        "recall": 0.62841,
+        "f1": 0.667989,
+        "roc_auc": 0.895805,
+        "average_precision": 0.753054
+      }
+    },
+    "max_abs_difference_vs_reported": 4.795919810330479e-07,
+    "selected_model": "LogisticRegression",
+    "oof_max_abs_difference": 0.0,
+    "threshold_config": 0.35,
+    "threshold_rederived": 0.35,
+    "access_log": [
+      {
+        "access_number": 1,
+        "accessed_at_utc": "2026-12-05T05:46:18+00:00",
+        "holdout_file": "data/splits/holdout.csv",
+        "recorded_sha256": "5ba9aa2e9a90d4f8d7c647b2d699068e83f65028cb83822bc7b4ba1a3cfadeb9",
+        "observed_sha256": "5ba9aa2e9a90d4f8d7c647b2d699068e83f65028cb83822bc7b4ba1a3cfadeb9",
+        "checksum_match": true,
+        "authorized_by": {
+          "file": "reports/phase4/04_critic_pre_holdout.md",
+          "sha256": "af35a50da2e5bcf2d9006ec425e4f55360fb6ef5c9a06ed3a298c04a4592b309",
+          "verdict": "GO"
+        },
+        "config_file": "configs/phase4_final_model.json",
+        "config_sha256": "35dc046120d7a8d089b68ffd914c3674a0aae284a38256921eda013af5e329a0",
+        "selected_model": "LogisticRegression",
+        "decision_threshold": 0.35,
+        "train_rows": 39073,
+        "model_fingerprint_sha256": "ed726b4ae1661c8b44aebfabfdec1d2b21342e2921a02d0f3026c5bc4f2bf7bb",
+        "source_sha256": {
+          "src/adult_income/__init__.py": "e6b6cd1be38f1a5dca8fbba2cfadca0105742558d854e3a3c53bb3d3ed100097",
+          "src/adult_income/data.py": "f92d831efe7db4175834ca05770baf68c3103c370eb35c13c9d0fb311e7ca59f",
+          "src/adult_income/eda.py": "3295d48785a50571ea4a21e140ac23633c3bcd4d9f8643f46a539ed11ff2375a",
+          "src/adult_income/evaluation.py": "cac031674bb188dbd10f5b585a240a5ef774e51b42aafef64c2b2077102ea94b",
+          "src/adult_income/features.py": "4f1f93667f43f756f0980cc7d26bf895eb72914c97c183d3df4ac037d7c39693",
+          "src/adult_income/final.py": "36ef14895809ba2fc65f294e3b80c5b1fbb8ab6dc4ba597785448ad2acad56b9",
+          "src/adult_income/holdout.py": "81928fc05577034fbb64765949e183c239808a8cdf0277d12922cc35c1f69261",
+          "src/adult_income/models.py": "8792f527e1b46559d259457f7af919f7da615a7df18bf3bddca76f141f54b737",
+          "src/adult_income/prepare_data.py": "4a801a6ea26efd4d4f2c016f22ff3feea4fb8f9c4579bd48292d3ca978e15d2b",
+          "src/adult_income/skill_tools.py": "03814dd1804db87e6f52641aaeaef76b637d995e429b851a12ac188e414ae6aa",
+          "src/adult_income/split.py": "90e9962b77143eba64b70f4645bfc04a0f9ef5118988e8c0f3da4d2df2be8b03",
+          "src/adult_income/train.py": "27dc40472ec8962620c8f4e25f46b78b33bac1af8ccf88c2eda9da685aa34c70"
+        },
+        "status": "predictions saved",
+        "rows": 9769,
+        "positives": 2338,
+        "predictions_file": "reports/phase4_holdout_predictions.csv",
+        "predictions_sha256": "22ebdac031f8138dea71c4af8782fcfc70ee76ae550efdbc314c3d8be7e947f7"
+      }
+    ],
+    "source_files_changed_since_access": [],
+    "holdout_metrics_recomputed": {
+      "accuracy": 0.8346811342000204,
+      "balanced_accuracy": 0.7959150330747468,
+      "precision": 0.6363636363636364,
+      "recall": 0.7215568862275449,
+      "f1": 0.6762878332331128,
+      "roc_auc": 0.9011224623824615,
+      "average_precision": 0.7543356835286301,
+      "confusion_matrix": {
+        "tn": 6467,
+        "fp": 964,
+        "fn": 651,
+        "tp": 1687
+      }
+    }
+  }
+}

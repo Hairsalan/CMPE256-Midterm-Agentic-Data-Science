@@ -1,0 +1,59 @@
+{
+  "selected_model": "LogisticRegression",
+  "decision_threshold": 0.35,
+  "predictions_file": "reports/phase4_holdout_predictions.csv",
+  "predictions_sha256": "22ebdac031f8138dea71c4af8782fcfc70ee76ae550efdbc314c3d8be7e947f7",
+  "rows": 9769,
+  "positives": 2338,
+  "metrics": {
+    "accuracy": 0.8346811342000204,
+    "balanced_accuracy": 0.7959150330747468,
+    "precision": 0.6363636363636364,
+    "recall": 0.7215568862275449,
+    "f1": 0.6762878332331128,
+    "roc_auc": 0.9011224623824615,
+    "average_precision": 0.7543356835286301
+  },
+  "confusion_matrix": {
+    "tn": 6467,
+    "fp": 964,
+    "fn": 651,
+    "tp": 1687
+  },
+  "bootstrap_ci_95": {
+    "accuracy": {
+      "low": 0.8273057631282629,
+      "high": 0.8420539461562084
+    },
+    "balanced_accuracy": {
+      "low": 0.7856021229415958,
+      "high": 0.8059295113258107
+    },
+    "precision": {
+      "low": 0.6171540331862169,
+      "high": 0.6555419993003304
+    },
+    "recall": {
+      "low": 0.7026345756188074,
+      "high": 0.7397535389140221
+    },
+    "f1": {
+      "low": 0.6608143921154283,
+      "high": 0.6909807562080662
+    },
+    "roc_auc": {
+      "low": 0.8943731213736691,
+      "high": 0.907424499734786
+    },
+    "average_precision": {
+      "low": 0.7377185453235913,
+      "high": 0.7701270934208763
+    }
+  },
+  "bootstrap": {
+    "resamples": 1000,
+    "method": "percentile, rows resampled with replacement",
+    "random_state": 42
+  },
+  "subgroups_file": "reports/phase4_holdout_subgroups.csv"
+}

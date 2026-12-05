@@ -1,0 +1,91 @@
+{
+  "skill": "data-profiling-cleaning",
+  "script": "profile_training_split.py",
+  "input": "data/splits/train.csv",
+  "rows": 39073,
+  "columns": [
+    "row_id",
+    "source",
+    "age",
+    "workclass",
+    "fnlwgt",
+    "education",
+    "education-num",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week",
+    "native-country",
+    "income"
+  ],
+  "dtypes": {
+    "row_id": "int64",
+    "source": "str",
+    "age": "int64",
+    "workclass": "str",
+    "fnlwgt": "int64",
+    "education": "str",
+    "education-num": "int64",
+    "marital-status": "str",
+    "occupation": "str",
+    "relationship": "str",
+    "race": "str",
+    "sex": "str",
+    "capital-gain": "int64",
+    "capital-loss": "int64",
+    "hours-per-week": "int64",
+    "native-country": "str",
+    "income": "str"
+  },
+  "target_counts": {
+    "<=50K": 29724,
+    ">50K": 9349
+  },
+  "positive_rate": 0.23927,
+  "missing_by_column": {
+    "workclass": 2201,
+    "occupation": 2208,
+    "native-country": 687
+  },
+  "rows_with_any_missing": 2857,
+  "duplicates_within_train": {
+    "rows": 39073,
+    "rows_in_duplicate_groups": 88,
+    "duplicate_groups": 43,
+    "largest_group_size": 3,
+    "exact_duplicate_extra_copies": 41,
+    "groups_with_conflicting_labels": 4,
+    "groups_spanning_official_train_and_test": 24,
+    "group_size_counts": {
+      "2": 41,
+      "3": 2
+    }
+  },
+  "source_counts": {
+    "train": 26091,
+    "test": 12982
+  },
+  "cleaning_checks": {
+    "expected_columns": true,
+    "row_id_unique": true,
+    "labels_are_binary": true,
+    "no_question_mark_sentinels": true,
+    "no_untrimmed_strings": true,
+    "no_trailing_period_labels": true,
+    "numeric_columns_are_int64": true,
+    "target_has_no_missing": true
+  },
+  "checksums_match": {
+    "data/raw/adult.zip": true,
+    "data/raw/adult.data": true,
+    "data/raw/adult.test": true,
+    "data/raw/adult.names": true,
+    "data/splits/train.csv": true,
+    "data/splits/holdout.csv": true
+  },
+  "all_checks_passed": true
+}

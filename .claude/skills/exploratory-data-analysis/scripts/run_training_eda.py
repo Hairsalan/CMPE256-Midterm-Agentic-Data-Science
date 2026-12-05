@@ -4,7 +4,7 @@ Reuses adult_income.eda (Phase 2). Records whether the regenerated report and fi
 byte-identical to the existing ones (a reproducibility check).
 
 Usage (from the project root):  .venv/Scripts/python.exe .claude/skills/exploratory-data-analysis/scripts/run_training_eda.py
-Output: reports/phase3/eda_findings.json (+ regenerated reports/phase2_eda.md and reports/figures/*.png)
+Output: reports/phase4/eda_findings.json (+ regenerated reports/phase2_eda.md and reports/figures/*.png)
 """
 
 import sys

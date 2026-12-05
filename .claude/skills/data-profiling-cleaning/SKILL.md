@@ -1,6 +1,6 @@
 ---
 name: data-profiling-cleaning
-description: Profile the Adult Income training split and verify that only stateless cleaning was applied before the split (labels, "?" sentinels, whitespace, dtypes, duplicates, checksums). Use before any EDA, feature work or modeling, and whenever data quality or integrity needs to be confirmed.
+description: Re-run Adult Income dataset acquisition and preparation checks (fresh UCI download vs recorded checksums, regenerated training partition identical to the saved split), then profile the training split and verify that only stateless cleaning was applied before the split (labels, "?" sentinels, whitespace, dtypes, duplicates, checksums). Use before any EDA, feature work or modeling, and whenever data quality or integrity needs to be confirmed.
 ---
 
 # Data Profiling and Cleaning
@@ -25,10 +25,16 @@ does not re-clean or modify data.
 
 ## Steps
 
+0. Acquisition and preparation (writes nothing in `data/`):
+   `.venv/Scripts/python.exe .claude/skills/data-profiling-cleaning/scripts/verify_acquisition.py`
+   In `reports/phase4/data_acquisition.json` confirm `all_checks_passed` is `true`: the fresh UCI
+   download matches the recorded checksums, and the regenerated training partition is byte-identical
+   to `data/splits/train.csv`. Partition row ids are disjoint and no duplicate group crosses
+   train/holdout. A failed download is reported in `download.error`; do not hide it.
 1. Run the profiling script from the project root:
    `.venv/Scripts/python.exe .claude/skills/data-profiling-cleaning/scripts/profile_training_split.py`
    (macOS/Linux: `.venv/bin/python`). It aborts if `train.csv` does not match its checksum.
-2. Open `reports/phase3/data_profile.json` and confirm `all_checks_passed` is `true`.
+2. Open `reports/phase4/data_profile.json` and confirm `all_checks_passed` is `true`.
 3. Read `missing_by_column`: missing values are expected only in `workclass`, `occupation`
    and `native-country`. Any other column with missing values is a finding.
 4. Read `duplicates_within_train`: duplicates are kept by design (D8); report the counts,
@@ -40,7 +46,7 @@ does not re-clean or modify data.
 
 ## Expected outputs
 
-- `reports/phase3/data_profile.json` (stamped `"skill": "data-profiling-cleaning"`)
+- `reports/phase4/data_acquisition.json` and `reports/phase4/data_profile.json` (stamped `"skill": "data-profiling-cleaning"`)
 - A short written summary of the profile and any failed check.
 
 ## Validation checks

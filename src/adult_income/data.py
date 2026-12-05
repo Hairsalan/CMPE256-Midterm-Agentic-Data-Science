@@ -121,12 +121,27 @@ def load_combined(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
     return combined
 
 
-def read_split(name: str, split_dir: Path = SPLIT_DIR) -> pd.DataFrame:
-    """Read a saved split ("train" or "holdout") with the same dtypes as load_combined."""
-    df = pd.read_csv(split_dir / f"{name}.csv", keep_default_na=False, na_values=[""])
+TRAIN_SPLIT = "train"
+
+
+def parse_split_csv(source) -> pd.DataFrame:
+    """Parse a saved split file (path or file-like) with the same dtypes as load_combined."""
+    df = pd.read_csv(source, keep_default_na=False, na_values=[""])
     for col in NUMERIC_COLUMNS + ["row_id"]:
         df[col] = df[col].astype("int64")
     return df
+
+
+def read_split(name: str, split_dir: Path = SPLIT_DIR) -> pd.DataFrame:
+    """Read the saved training split.
+
+    Only the training split can be loaded here. The holdout file is opened exclusively by
+    adult_income.holdout, once, after the critic's pre-holdout approval (CLAUDE.md rule 5).
+    """
+    if name != TRAIN_SPLIT:
+        raise PermissionError(f"read_split only loads the training split, not {name!r}; "
+                              "the holdout is read once by adult_income.holdout")
+    return parse_split_csv(split_dir / f"{name}.csv")
 
 
 def write_split(df: pd.DataFrame, path: Path) -> None:

@@ -1,0 +1,41 @@
+{
+  "skill": "data-profiling-cleaning",
+  "script": "verify_acquisition.py",
+  "download": {
+    "ok": true,
+    "url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+    "matches_recorded_checksums": {
+      "adult.zip": true,
+      "adult.data": true,
+      "adult.test": true,
+      "adult.names": true
+    }
+  },
+  "split_parameters": {
+    "method": "StratifiedGroupKFold, first fold as holdout",
+    "holdout_fraction": 0.2,
+    "random_state": 42,
+    "stratify_on": "income",
+    "group_on": "all 14 attributes (duplicate groups)"
+  },
+  "rows": {
+    "combined": 48842,
+    "train": 39073,
+    "holdout_partition": 9769
+  },
+  "integrity": {
+    "row_ids_disjoint": true,
+    "row_ids_cover_all_rows": true,
+    "duplicate_groups_crossing_partitions": 0
+  },
+  "checks": {
+    "fresh_download_matches_recorded_checksums": true,
+    "combined_rows_match_record": true,
+    "regenerated_train_partition_identical_to_saved": true,
+    "train_rows_match_record": true,
+    "row_ids_disjoint_and_complete": true,
+    "no_duplicate_group_crosses_train_holdout": true
+  },
+  "all_checks_passed": true,
+  "data_written": false
+}

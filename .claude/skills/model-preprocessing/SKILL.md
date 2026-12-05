@@ -1,6 +1,6 @@
 ---
 name: model-preprocessing
-description: Build and verify the scikit-learn preprocessing Pipeline for Adult Income (ColumnTransformer with SimpleImputer + StandardScaler for numeric features and SimpleImputer + OneHotEncoder with rare-category grouping for categoricals), proving on real CV folds that everything is learned from training folds only. Use when creating, changing or reviewing preprocessing.
+description: Build and verify the scikit-learn preprocessing Pipeline for Adult Income (ColumnTransformer with SimpleImputer + StandardScaler for numeric features and SimpleImputer + OneHotEncoder with rare-category grouping for categoricals), proving on real grouped CV folds (duplicate groups kept together) that everything is learned from training folds only. Use when creating, changing or reviewing preprocessing.
 ---
 
 # Model Preprocessing Pipeline
@@ -19,7 +19,7 @@ values), correctly encoded, and blind to excluded columns.
 
 ## Required inputs
 
-- Feature decisions (feature engineer's summary or `reports/phase3/feature_audit.json`)
+- Feature decisions (feature engineer's summary or `reports/phase4/feature_audit.json`)
 - Pipeline code: `src/adult_income/features.py` (`build_preprocessor`, `build_pipeline`)
 - `data/splits/train.csv`
 
@@ -35,7 +35,7 @@ values), correctly encoded, and blind to excluded columns.
 
 1. Run from the project root:
    `.venv/Scripts/python.exe .claude/skills/model-preprocessing/scripts/check_preprocessing.py`
-2. In `reports/phase3/preprocessing_check.json` confirm `all_checks_passed` is `true`, then
+2. In `reports/phase4/preprocessing_check.json` confirm `all_checks_passed` is `true`, then
    check per fold:
    - `scaler_mean_equals_fold_train_mean` (scaling learned from the fold, not all data);
    - `infrequent_matches_fold_counts` (rare categories decided per fold);
@@ -49,7 +49,7 @@ values), correctly encoded, and blind to excluded columns.
 
 ## Expected outputs
 
-- `reports/phase3/preprocessing_check.json` (stamped `"skill": "model-preprocessing"`)
+- `reports/phase4/preprocessing_check.json` (stamped `"skill": "model-preprocessing"`)
 - A preprocessing-decision summary for the modeling agent.
 
 ## Validation checks
@@ -71,4 +71,4 @@ values), correctly encoded, and blind to excluded columns.
 ## Reuses
 
 `adult_income.features` (`build_preprocessor`, `build_pipeline`, feature lists),
-`adult_income.models` (`candidate_models`, `make_cv`).
+`adult_income.models` (`candidate_models`, `make_grouped_cv`), `adult_income.split.duplicate_group_ids`.

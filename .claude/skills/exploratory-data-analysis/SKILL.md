@@ -28,7 +28,7 @@ patterns relevant to fairness.
 1. Run from the project root:
    `.venv/Scripts/python.exe .claude/skills/exploratory-data-analysis/scripts/run_training_eda.py`
    This regenerates `reports/phase2_eda.md` and the five figures in `reports/figures/`, then
-   writes `reports/phase3/eda_findings.json`.
+   writes `reports/phase4/eda_findings.json`.
 2. Check `outputs_identical_to_previous` in the JSON. All `true` means the EDA is
    reproducible; any `false` must be explained (code or data changed).
 3. Read `findings` and `reports/phase2_eda.md`. Extract, with exact numbers:
@@ -44,7 +44,7 @@ patterns relevant to fairness.
 
 ## Expected outputs
 
-- `reports/phase3/eda_findings.json` (stamped `"skill": "exploratory-data-analysis"`)
+- `reports/phase4/eda_findings.json` (stamped `"skill": "exploratory-data-analysis"`)
 - Regenerated `reports/phase2_eda.md` and `reports/figures/fig1..fig5*.png` (byte-identical
   if nothing changed)
 - A written list of findings → implications.
