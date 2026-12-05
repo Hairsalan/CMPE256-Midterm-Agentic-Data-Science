@@ -1,0 +1,168 @@
+{
+  "skill": "leakage-auditing-reporting",
+  "script": "audit_leakage.py",
+  "verdict": "go",
+  "failed_checks": [],
+  "warnings": [
+    "Direct .fit calls exist outside src/ (skill scripts); review that each fits on a training fold or training split only."
+  ],
+  "checks": {
+    "checksums_unchanged": true,
+    "code_reads_only_training_split": true,
+    "no_holdout_references_in_analysis_code": true,
+    "no_direct_fit_calls_in_src": true,
+    "all_models_are_pipeline_with_columntransformer_first": true,
+    "no_excluded_column_in_model_input": true,
+    "preprocessing_fit_only_on_training_folds": true,
+    "shuffled_target_falls_to_chance": true,
+    "reported_metrics_reproduce_independently": true,
+    "selected_model_beats_baseline": true
+  },
+  "details": {
+    "checksums": {
+      "data/raw/adult.zip": true,
+      "data/raw/adult.data": true,
+      "data/raw/adult.test": true,
+      "data/raw/adult.names": true,
+      "data/splits/train.csv": true,
+      "data/splits/holdout.csv": true
+    },
+    "static_scan": {
+      "files_scanned": 18,
+      "holdout_references_in_tests_for_disclosure": [
+        {
+          "file": "tests/test_data.py",
+          "line": 151,
+          "kind": "read_split('holdout')"
+        },
+        {
+          "file": "tests/test_data.py",
+          "line": 219,
+          "kind": "holdout.csv path"
+        },
+        {
+          "file": "tests/test_data.py",
+          "line": 221,
+          "kind": "holdout.csv path"
+        },
+        {
+          "file": "tests/test_data.py",
+          "line": 221,
+          "kind": "holdout.csv path"
+        },
+        {
+          "file": "tests/test_phase2.py",
+          "line": 262,
+          "kind": "holdout.csv path"
+        },
+        {
+          "file": "tests/test_phase3.py",
+          "line": 131,
+          "kind": "holdout.csv path"
+        },
+        {
+          "file": "tests/test_phase3.py",
+          "line": 143,
+          "kind": "holdout.csv path"
+        },
+        {
+          "file": "tests/test_phase3.py",
+          "line": 143,
+          "kind": "holdout.csv path"
+        }
+      ],
+      "read_split_calls": [
+        {
+          "file": ".claude/skills/data-profiling-cleaning/scripts/profile_training_split.py",
+          "line": 25,
+          "split": "train"
+        },
+        {
+          "file": ".claude/skills/exploratory-data-analysis/scripts/run_training_eda.py",
+          "line": 32,
+          "split": "train"
+        },
+        {
+          "file": ".claude/skills/feature-engineering/scripts/audit_feature_set.py",
+          "line": 56,
+          "split": "train"
+        },
+        {
+          "file": ".claude/skills/leakage-auditing-reporting/scripts/audit_leakage.py",
+          "line": 108,
+          "split": "train"
+        },
+        {
+          "file": ".claude/skills/model-preprocessing/scripts/check_preprocessing.py",
+          "line": 34,
+          "split": "train"
+        },
+        {
+          "file": "src/adult_income/eda.py",
+          "line": 191,
+          "split": "train"
+        },
+        {
+          "file": "src/adult_income/train.py",
+          "line": 43,
+          "split": "train"
+        }
+      ],
+      "non_train_reads": [],
+      "holdout_references_outside_split_creation": [],
+      "direct_fit_calls_for_review": [
+        {
+          "file": ".claude/skills/leakage-auditing-reporting/scripts/audit_leakage.py",
+          "line": 111,
+          "call": "fit"
+        },
+        {
+          "file": ".claude/skills/model-preprocessing/scripts/check_preprocessing.py",
+          "line": 56,
+          "call": "fit"
+        },
+        {
+          "file": ".claude/skills/model-preprocessing/scripts/check_preprocessing.py",
+          "line": 66,
+          "call": "fit"
+        }
+      ],
+      "direct_fit_calls_in_src": []
+    },
+    "fold_fit_rows": [
+      31258,
+      31258,
+      31258,
+      31259,
+      31259
+    ],
+    "shuffled_target_roc_auc_mean": 0.5034,
+    "independently_recomputed_cv_means": {
+      "DummyClassifier": {
+        "accuracy": 0.76073,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "average_precision": 0.23927
+      },
+      "LogisticRegression": {
+        "accuracy": 0.852814,
+        "precision": 0.735567,
+        "recall": 0.60092,
+        "f1": 0.661455,
+        "roc_auc": 0.906333,
+        "average_precision": 0.766959
+      },
+      "RandomForestClassifier": {
+        "accuracy": 0.849461,
+        "precision": 0.711434,
+        "recall": 0.62413,
+        "f1": 0.664861,
+        "roc_auc": 0.896751,
+        "average_precision": 0.754482
+      }
+    },
+    "max_abs_difference_vs_reported": 4.967240742059786e-07
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/holdout.csv)",
+      "Edit(**/holdout.csv)",
+      "Write(**/holdout.csv)",
+      "Edit(./data/raw/**)",
+      "Write(./data/raw/**)",
+      "Edit(./data/splits/**)",
+      "Write(./data/splits/**)"
+    ]
+  }
+}

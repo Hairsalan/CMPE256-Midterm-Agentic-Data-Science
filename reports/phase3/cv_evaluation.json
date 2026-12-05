@@ -1,0 +1,43 @@
+{
+  "skill": "model-evaluation",
+  "script": "evaluate_cv_results.py",
+  "inputs": [
+    "reports/phase2_cv_folds.csv",
+    "reports/phase2_model_comparison.csv",
+    "reports/phase2_model_comparison.md"
+  ],
+  "holdout_used": false,
+  "consistency_checks": {
+    "all_metrics_present": true,
+    "five_folds_per_model": true,
+    "summary_matches_folds": true,
+    "report_table_has_mean_and_std": true
+  },
+  "beats_baseline": {
+    "LogisticRegression": {
+      "roc_auc": true,
+      "average_precision": true,
+      "f1": true
+    },
+    "RandomForestClassifier": {
+      "roc_auc": true,
+      "average_precision": true,
+      "f1": true
+    }
+  },
+  "selection_rule": "highest mean CV ROC-AUC, confirmed by average precision",
+  "selected_model": "LogisticRegression",
+  "runner_up": "RandomForestClassifier",
+  "roc_auc_gap": 0.009582,
+  "roc_auc_gap_in_fold_std_units": 7.47,
+  "average_precision_agrees": true,
+  "f1_leader_at_0_5_threshold": "RandomForestClassifier",
+  "overfitting_gap_train_minus_val_roc_auc": {
+    "LogisticRegression": 0.0013,
+    "RandomForestClassifier": 0.1
+  },
+  "overfitting_warnings": [
+    "RandomForestClassifier"
+  ],
+  "report_names_same_best_model": true
+}

@@ -1,0 +1,73 @@
+{
+  "skill": "feature-engineering",
+  "script": "audit_feature_set.py",
+  "input": "data/splits/train.csv",
+  "numeric_features": [
+    "age",
+    "education-num",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week"
+  ],
+  "categorical_features": [
+    "workclass",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "native-country"
+  ],
+  "excluded_columns": {
+    "income": "target",
+    "fnlwgt": "census sampling weight (D2)",
+    "sex": "kept for fairness analysis only (D3)",
+    "race": "kept for fairness analysis only (D3)",
+    "row_id": "provenance (D9)",
+    "source": "provenance (D9)",
+    "education": "redundant with education-num (one-to-one mapping)"
+  },
+  "structure_checks": {
+    "all_features_present_in_data": true,
+    "features_and_exclusions_disjoint": true,
+    "every_column_accounted_for": true,
+    "unaccounted_columns": [],
+    "education_redundant_with_education_num": true
+  },
+  "single_feature_cv_roc_auc": {
+    "age": 0.6826,
+    "education-num": 0.7165,
+    "capital-gain": 0.5906,
+    "capital-loss": 0.5353,
+    "hours-per-week": 0.673,
+    "workclass": 0.5852,
+    "marital-status": 0.7717,
+    "occupation": 0.7318,
+    "relationship": 0.7809,
+    "native-country": 0.529
+  },
+  "leakage_screen": {
+    "threshold": 0.95,
+    "suspicious_features": []
+  },
+  "proxy_cramers_v": {
+    "sex": {
+      "workclass": 0.1515,
+      "marital-status": 0.4592,
+      "occupation": 0.4284,
+      "relationship": 0.6476,
+      "native-country": 0.0595
+    },
+    "race": {
+      "workclass": 0.0586,
+      "marital-status": 0.0822,
+      "occupation": 0.0772,
+      "relationship": 0.0963,
+      "native-country": 0.4049
+    }
+  },
+  "relationship_sex_crosstab_husband_wife": {
+    "Husband|Female": 1,
+    "Husband|Male": 15807,
+    "Wife|Female": 1881,
+    "Wife|Male": 3
+  }
+}

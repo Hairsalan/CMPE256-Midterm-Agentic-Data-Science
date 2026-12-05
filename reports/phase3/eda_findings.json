@@ -1,0 +1,67 @@
+{
+  "skill": "exploratory-data-analysis",
+  "script": "run_training_eda.py",
+  "input": "data/splits/train.csv",
+  "regenerated_outputs": [
+    "reports/figures/fig1_target_distribution.png",
+    "reports/figures/fig2_missing_values.png",
+    "reports/figures/fig3_numeric_distributions.png",
+    "reports/figures/fig4_categorical_positive_rates.png",
+    "reports/figures/fig5_correlation_heatmap.png",
+    "reports/phase2_eda.md"
+  ],
+  "outputs_identical_to_previous": {
+    "reports/phase2_eda.md": true,
+    "reports/figures/fig1_target_distribution.png": true,
+    "reports/figures/fig2_missing_values.png": true,
+    "reports/figures/fig3_numeric_distributions.png": true,
+    "reports/figures/fig4_categorical_positive_rates.png": true,
+    "reports/figures/fig5_correlation_heatmap.png": true
+  },
+  "findings": {
+    "positive_rate": 0.2393,
+    "missingness_vs_target": {
+      "workclass": {
+        "missing": 0.0963,
+        "present": 0.2478
+      },
+      "occupation": {
+        "missing": 0.096,
+        "present": 0.2479
+      },
+      "native-country": {
+        "missing": 0.2606,
+        "present": 0.2389
+      }
+    },
+    "zero_share": {
+      "capital-gain": 0.917,
+      "capital-loss": 0.9543
+    },
+    "capital_gain_topcoded_99999": 190,
+    "spearman_with_target": {
+      "age": 0.27,
+      "education-num": 0.3281,
+      "capital-gain": 0.2798,
+      "capital-loss": 0.1441,
+      "hours-per-week": 0.2697,
+      "fnlwgt": -0.0087
+    },
+    "education_maps_one_to_one": true,
+    "categories_below_10_rows": {
+      "workclass": [
+        "Never-worked"
+      ],
+      "marital-status": [],
+      "occupation": [],
+      "relationship": [],
+      "native-country": [
+        "Holand-Netherlands"
+      ]
+    },
+    "positive_rate_by_sex": {
+      "Female": 0.1103,
+      "Male": 0.3031
+    }
+  }
+}

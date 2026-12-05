@@ -1,0 +1,76 @@
+{
+  "skill": "model-training",
+  "script": "reproduce_cv.py",
+  "input": "data/splits/train.csv",
+  "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "models": [
+    "DummyClassifier",
+    "LogisticRegression",
+    "RandomForestClassifier"
+  ],
+  "cv_mean": {
+    "DummyClassifier": {
+      "accuracy": 0.76073,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.23927
+    },
+    "LogisticRegression": {
+      "accuracy": 0.852814,
+      "precision": 0.735567,
+      "recall": 0.60092,
+      "f1": 0.661455,
+      "roc_auc": 0.906333,
+      "average_precision": 0.766959
+    },
+    "RandomForestClassifier": {
+      "accuracy": 0.849461,
+      "precision": 0.711434,
+      "recall": 0.62413,
+      "f1": 0.664861,
+      "roc_auc": 0.896751,
+      "average_precision": 0.754482
+    }
+  },
+  "cv_std": {
+    "DummyClassifier": {
+      "accuracy": 4.9e-05,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.0,
+      "average_precision": 4.9e-05
+    },
+    "LogisticRegression": {
+      "accuracy": 0.002953,
+      "precision": 0.008721,
+      "recall": 0.004886,
+      "f1": 0.006222,
+      "roc_auc": 0.001029,
+      "average_precision": 0.002273
+    },
+    "RandomForestClassifier": {
+      "accuracy": 0.003045,
+      "precision": 0.009221,
+      "recall": 0.010879,
+      "f1": 0.007113,
+      "roc_auc": 0.001282,
+      "average_precision": 0.007595
+    }
+  },
+  "outputs": [
+    "reports/phase2_model_comparison.csv",
+    "reports/phase2_model_comparison.md",
+    "reports/phase2_cv_folds.csv",
+    "configs/phase2_model_configs.json"
+  ],
+  "outputs_identical_to_previous": {
+    "reports/phase2_model_comparison.csv": true,
+    "reports/phase2_model_comparison.md": true,
+    "reports/phase2_cv_folds.csv": true,
+    "configs/phase2_model_configs.json": false
+  },
+  "max_abs_metric_difference_vs_previous": 0.0
+}

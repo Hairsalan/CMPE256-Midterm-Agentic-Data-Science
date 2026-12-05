@@ -72,7 +72,7 @@ def model_configs(models: dict, train_hash: str, n_rows: int) -> dict:
             "numeric": ["SimpleImputer(strategy='median')", "StandardScaler()"],
             "categorical": [
                 f"SimpleImputer(strategy='constant', fill_value='{MISSING_CATEGORY}')",
-                f"OneHotEncoder(handle_unknown='infrequent_if_exist', min_frequency={RARE_CATEGORY_MIN_FREQUENCY})",
+                f"OneHotEncoder(handle_unknown='infrequent_if_exist', min_frequency={RARE_CATEGORY_MIN_FREQUENCY}, sparse_output=False)",
             ],
             "fit_scope": "inside the Pipeline, refit on each cross-validation training fold",
         },
